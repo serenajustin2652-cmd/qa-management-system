@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Case Management</title>
+</head>
+<body>
+
+    <h1>Create Test Case</h1>
+
+    <form method="POST" action="/add_testcase">
+
+        <label>Scenario:</label><br>
+        <input type="text" name="scenario"><br><br>
+
+        <label>Testing Type:</label><br>
+        <select name="testing_type">
+            <option>Smoke Testing</option>
+            <option>Sanity Testing</option>
+            <option>Boundary Value Analysis</option>
+            <option>Equivalence Partitioning</option>
+        </select><br><br>
+
+        <label>Expected Result:</label><br>
+        <textarea name="expected_result"></textarea><br><br>
+
+        <label>Actual Result:</label><br>
+        <textarea name="actual_result"></textarea><br><br>
+
+        <label>Status:</label><br>
+        <select name="status">
+            <option>Pass</option>
+            <option>Fail</option>
+        </select><br><br>
+
+        <button type="submit">Save Test Case</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>All Bugs</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>Reported Bugs</h1>
+{% block content %}
 
-    <table border="1" cellpadding="10">
+<h2 class="mb-4">Bug Dashboard</h2>
+
+<table class="table table-bordered table-striped shadow">
+
+    <thead class="table-dark">
 
         <tr>
             <th>ID</th>
@@ -15,21 +14,71 @@
             <th>Description</th>
             <th>Severity</th>
             <th>Status</th>
+            <th>Assigned To</th>
         </tr>
 
-        {% for bug in bugs %}
+    </thead>
+
+    <tbody>
+
+    {% for bug in bugs %}
 
         <tr>
+
             <td>{{ bug[0] }}</td>
+
             <td>{{ bug[1] }}</td>
+
             <td>{{ bug[2] }}</td>
-            <td>{{ bug[3] }}</td>
-            <td>{{ bug[4] }}</td>
+
+            <!-- Severity Colors -->
+            <td>
+
+                {% if bug[3] == 'High' %}
+                    <span class="badge bg-danger">
+                        High
+                    </span>
+
+                {% elif bug[3] == 'Medium' %}
+                    <span class="badge bg-warning text-dark">
+                        Medium
+                    </span>
+
+                {% else %}
+                    <span class="badge bg-success">
+                        Low
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- Status -->
+            <td>
+
+                {% if bug[4] == 'Open' %}
+                    <span class="badge bg-danger">
+                        Open
+                    </span>
+
+                {% else %}
+                    <span class="badge bg-success">
+                        Closed
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- Assigned User -->
+            <td>{{ bug[5] }}</td>
+
         </tr>
 
-        {% endfor %}
+    {% endfor %}
 
-    </table>
+    </tbody>
 
-</body>
-</html>
+</table>
+
+{% endblock %}

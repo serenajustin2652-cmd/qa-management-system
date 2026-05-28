@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">QA Dashboard</h1>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white p-3 shadow">
+            <h3>Total Bugs</h3>
+            <h1>{{ total_bugs }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-3 shadow">
+            <h3>Failed Tests</h3>
+            <h1>{{ failed_tests }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3 shadow">
+            <h3>Pass Rate</h3>
+            <h1>{{ pass_rate }}%</h1>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="card p-4 shadow mb-4">
+
+    <h3>Recent Bug</h3>
+
+    {% if recent_bug %}
+        <p>
+            <strong>{{ recent_bug[0] }}</strong>
+            | Severity: {{ recent_bug[1] }}
+        </p>
+    {% else %}
+        <p>No bugs reported yet.</p>
+    {% endif %}
+
+</div>
+
+<div class="card p-4 shadow">
+
+    <h3>Latest Automation Result</h3>
+
+    {% if automation_result %}
+        <p>
+            <strong>{{ automation_result[0] }}</strong>
+            | Result: {{ automation_result[1] }}
+        </p>
+    {% else %}
+        <p>No automation tests executed yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

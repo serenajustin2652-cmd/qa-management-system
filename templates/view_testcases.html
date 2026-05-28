@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Test Cases</title>
+</head>
+<body>
+
+    <h1>Test Case Dashboard</h1>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Scenario</th>
+            <th>Testing Type</th>
+            <th>Expected Result</th>
+            <th>Actual Result</th>
+            <th>Status</th>
+        </tr>
+
+        {% for testcase in testcases %}
+
+        <tr>
+            <td>{{ testcase[0] }}</td>
+            <td>{{ testcase[1] }}</td>
+            <td>{{ testcase[2] }}</td>
+            <td>{{ testcase[3] }}</td>
+            <td>{{ testcase[4] }}</td>
+            <td>{{ testcase[5] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
