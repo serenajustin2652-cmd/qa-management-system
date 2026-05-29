@@ -2,83 +2,239 @@
 
 {% block content %}
 
-<h2 class="mb-4">Bug Dashboard</h2>
+<div class="container mt-4">
 
-<table class="table table-bordered table-striped shadow">
+    <h2 class="mb-4 text-danger">
+        Bug Dashboard
+    </h2>
+    <form
+method="GET"
+action="/bugs"
+class="mb-3">
 
-    <thead class="table-dark">
+    <div class="row">
 
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Description</th>
-            <th>Severity</th>
-            <th>Status</th>
-            <th>Assigned To</th>
-        </tr>
+        <div class="col-md-6">
 
-    </thead>
+            <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search bug title">
 
-    <tbody>
+        </div>
 
-    {% for bug in bugs %}
+        <div class="col-md-2">
 
-        <tr>
+            <button class="btn btn-dark">
 
-            <td>{{ bug[0] }}</td>
+                Search
 
-            <td>{{ bug[1] }}</td>
+            </button>
 
-            <td>{{ bug[2] }}</td>
+        </div>
 
-            <!-- Severity Colors -->
-            <td>
+    </div>
 
-                {% if bug[3] == 'High' %}
-                    <span class="badge bg-danger">
-                        High
+</form>
+    <form method="GET" action="/bugs" class="mb-4">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <select
+            name="severity"
+            class="form-select">
+
+                <option value="">
+                    Filter By Severity
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+                Apply Filter
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+    <table class="table table-bordered table-striped shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Sprint</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for bug in bugs %}
+
+            <tr>
+
+                <!-- ID -->
+                <td>{{ bug[0] }}</td>
+
+                <!-- Title -->
+                <td>{{ bug[1] }}</td>
+
+                <!-- Description -->
+                <td>{{ bug[2] }}</td>
+
+                <!-- Severity -->
+                <td>
+
+                    {% if bug[3] == 'High' %}
+
+                        <span class="badge bg-danger">
+                            High
+                        </span>
+
+                    {% elif bug[3] == 'Medium' %}
+
+                        <span class="badge bg-warning text-dark">
+                            Medium
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-success">
+                            Low
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Status -->
+                <td>
+
+                    {% if bug[4] == 'Open' %}
+
+                        <span class="badge bg-danger">
+                            Open
+                        </span>
+
+                    {% elif bug[4] == 'In Progress' %}
+
+                        <span class="badge bg-warning text-dark">
+                            In Progress
+                        </span>
+
+                    {% elif bug[4] == 'Fixed' %}
+
+                        <span class="badge bg-info text-dark">
+                            Fixed
+                        </span>
+
+                    {% elif bug[4] == 'Retesting' %}
+
+                        <span class="badge bg-primary">
+                            Retesting
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-success">
+                            Closed
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Assigned User -->
+                <td>{{ bug[5] }}</td>
+
+                <!-- Sprint -->
+                <td>
+
+                    <span class="badge bg-primary">
+                        {{ bug[6] }}
                     </span>
 
-                {% elif bug[3] == 'Medium' %}
-                    <span class="badge bg-warning text-dark">
-                        Medium
-                    </span>
+                </td>
+                <td>
 
-                {% else %}
-                    <span class="badge bg-success">
-                        Low
-                    </span>
+                    <div class="d-flex gap-2 flex-wrap">
 
-                {% endif %}
+                        <a
+                        href="/edit_bug/{{ bug[0] }}"
+                        class="btn btn-warning btn-sm">
 
-            </td>
+                            Edit
 
-            <!-- Status -->
-            <td>
+                        </a>
 
-                {% if bug[4] == 'Open' %}
-                    <span class="badge bg-danger">
-                        Open
-                    </span>
+                        {% if bug[4] != 'Closed' %}
 
-                {% else %}
-                    <span class="badge bg-success">
-                        Closed
-                    </span>
+                            <a
+                            href="/close_bug/{{ bug[0] }}"
+                            class="btn btn-success btn-sm">
 
-                {% endif %}
+                                Close
 
-            </td>
+                            </a>
 
-            <!-- Assigned User -->
-            <td>{{ bug[5] }}</td>
+                        {% endif %}
 
-        </tr>
+                        <form
+                        method="POST"
+                        action="/delete_bug/{{ bug[0] }}"
+                        onsubmit="return confirm('Delete this bug?');">
 
-    {% endfor %}
+                            <button
+                            type="submit"
+                            class="btn btn-danger btn-sm">
 
-    </tbody>
+                                Delete
 
-</table>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
 
 {% endblock %}

@@ -2,63 +2,214 @@
 
 {% block content %}
 
-<h1 class="mb-4">QA Dashboard</h1>
+<h2 class="mb-4">
+    QA Dashboard
+</h2>
 
+<!-- Analytics Cards -->
 <div class="row">
 
-    <div class="col-md-4">
-        <div class="card bg-danger text-white p-3 shadow">
-            <h3>Total Bugs</h3>
-            <h1>{{ total_bugs }}</h1>
+    <!-- Total Bugs -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-danger mb-4 shadow">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Total Bugs
+                </h5>
+
+                <h2>
+                    {{ total_bugs }}
+                </h2>
+
+            </div>
+
         </div>
+
     </div>
 
-    <div class="col-md-4">
-        <div class="card bg-warning text-dark p-3 shadow">
-            <h3>Failed Tests</h3>
-            <h1>{{ failed_tests }}</h1>
+    <!-- Failed Tests -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-warning mb-4 shadow">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Failed Tests
+                </h5>
+
+                <h2>
+                    {{ failed_tests }}
+                </h2>
+
+            </div>
+
         </div>
+
     </div>
 
-    <div class="col-md-4">
-        <div class="card bg-success text-white p-3 shadow">
-            <h3>Pass Rate</h3>
-            <h1>{{ pass_rate }}%</h1>
+    <!-- Pass Rate -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-success mb-4 shadow">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Pass Rate
+                </h5>
+
+                <h2>
+                    {{ pass_rate }}%
+                </h2>
+
+            </div>
+
         </div>
+
+    </div>
+
+    <!-- Active Sprint -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-primary mb-4 shadow">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Active Sprint
+                </h5>
+
+                <h4>
+                    Sprint 1
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Bug Severity Chart -->
+<div class="card shadow p-4 mb-4">
+
+    <h4 class="mb-4">
+        Bug Severity Analytics
+    </h4>
+
+    <canvas id="bugChart"></canvas>
+
+</div>
+
+
+<!-- Recent Bug -->
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Recent Bug
+        </h4>
+
+        {% if recent_bug %}
+
+            <p>
+                <strong>Title:</strong>
+                {{ recent_bug[0] }}
+            </p>
+
+            <p>
+                <strong>Severity:</strong>
+                {{ recent_bug[1] }}
+            </p>
+
+        {% else %}
+
+            <p>No bugs found.</p>
+
+        {% endif %}
+
     </div>
 
 </div>
 
-<hr class="my-4">
+<!-- Automation Result -->
+<div class="card shadow">
 
-<div class="card p-4 shadow mb-4">
+    <div class="card-body">
 
-    <h3>Recent Bug</h3>
+        <h4 class="mb-3">
+            Latest Automation Result
+        </h4>
 
-    {% if recent_bug %}
-        <p>
-            <strong>{{ recent_bug[0] }}</strong>
-            | Severity: {{ recent_bug[1] }}
-        </p>
-    {% else %}
-        <p>No bugs reported yet.</p>
-    {% endif %}
+        {% if automation_result %}
+
+            <p>
+                <strong>Test:</strong>
+                {{ automation_result[0] }}
+            </p>
+
+            <p>
+                <strong>Result:</strong>
+                {{ automation_result[1] }}
+            </p>
+
+        {% else %}
+
+            <p>No automation results.</p>
+
+        {% endif %}
+
+    </div>
 
 </div>
 
-<div class="card p-4 shadow">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <h3>Latest Automation Result</h3>
+<script>
 
-    {% if automation_result %}
-        <p>
-            <strong>{{ automation_result[0] }}</strong>
-            | Result: {{ automation_result[1] }}
-        </p>
-    {% else %}
-        <p>No automation tests executed yet.</p>
-    {% endif %}
+const ctx = document.getElementById('bugChart');
 
-</div>
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: [
+            'High',
+            'Medium',
+            'Low'
+        ],
+
+        datasets: [{
+
+            label: 'Bug Severity',
+
+            data: [
+                {{ high_bugs }},
+                {{ medium_bugs }},
+                {{ low_bugs }}
+            ],
+
+            backgroundColor: [
+                '#dc3545',
+                '#ffc107',
+                '#198754'
+            ],
+
+            borderWidth: 1
+
+        }]
+
+    }
+
+});
+
+</script>
 
 {% endblock %}

@@ -2,56 +2,129 @@
 
 {% block content %}
 
-<div class="card shadow p-4">
+<div class="container mt-4">
 
-    <h2 class="mb-4">Report a Bug</h2>
+    <div class="card shadow p-4">
 
-    <form method="POST" action="/add_bug">
+        <h2 class="mb-4 text-danger">
+            Report a Bug
+        </h2>
 
-        <div class="mb-3">
-            <label class="form-label">Bug Title</label>
-            <input type="text" name="title" class="form-control">
-        </div>
+        <form method="POST" action="/add_bug">
 
-        <div class="mb-3">
-            <label class="form-label">Description</label>
-            <textarea
-            name="description"
-            class="form-control"></textarea>
-        </div>
+            <!-- Bug Title -->
+            <div class="mb-3">
 
-        <div class="mb-3">
-            <label class="form-label">Severity</label>
+                <label class="form-label">
+                    Bug Title
+                </label>
 
-            <select name="severity" class="form-select">
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
-            </select>
-        </div>
-        <div class="mb-3">
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    placeholder="Enter bug title"
+                    required
+                >
 
-    <label class="form-label">
-        Assign To
-    </label>
+            </div>
 
-    <select
-    name="assigned_to"
-    class="form-select">
+            <!-- Description -->
+            <div class="mb-3">
 
-        <option value="1">Serena</option>
-        <option value="2">Arun</option>
+                <label class="form-label">
+                    Description
+                </label>
 
-    </select>
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Describe the issue"
+                    required
+                ></textarea>
 
-</div>
-        
+            </div>
 
-        <button class="btn btn-danger">
-            Submit Bug
-        </button>
+            <!-- Severity -->
+            <div class="mb-3">
 
-    </form>
+                <label class="form-label">
+                    Severity
+                </label>
+
+                <select
+                    name="severity"
+                    class="form-select"
+                >
+
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+
+                </select>
+
+            </div>
+
+            <!-- Assign To -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Assign To
+                </label>
+
+                <select
+                    name="assigned_to"
+                    class="form-select"
+                >
+
+                    <option value="1">
+                        Serena
+                    </option>
+
+                    <option value="2">
+                        Arun
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Sprint -->
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Sprint
+                </label>
+
+                <select
+                    name="sprint_id"
+                    class="form-select"
+                >
+
+                    <option value="1">
+                        Sprint 1
+                    </option>
+
+                    <option value="2">
+                        Sprint 2
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="btn btn-danger w-100"
+            >
+                Submit Bug
+            </button>
+
+        </form>
+
+    </div>
 
 </div>
 
