@@ -1,206 +1,162 @@
 {% extends 'base.html' %}
 
+{% block title %}QAlytics | Edit Bug{% endblock %}
+
 {% block content %}
 
-<div class="container mt-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
+            Edit Bug
+        </h2>
 
-    <div class="card shadow p-4">
+        <p class="text-secondary mb-0">
+            Update project, priority, severity, assignment, and lifecycle status.
+        </p>
+    </div>
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+    <a href="{{ url_for('view_bugs') }}" class="btn btn-outline-secondary">
+        Back to Bugs
+    </a>
+</div>
 
-            <h2 class="mb-0 text-danger">
-                Edit Bug
-            </h2>
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('edit_bug', bug_id=bug['id']) }}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Project
+                    </label>
 
-            <a
-            href="/bugs"
-            class="btn btn-outline-secondary btn-sm">
+                    <select name="project_id" class="form-select" required>
+                        {% for project in projects %}
+                            <option
+                            value="{{ project['id'] }}"
+                            {% if bug['project_id'] == project['id'] %}selected{% endif %}>
+                                {{ project['project_name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-                Back to Bugs
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Bug Title
+                    </label>
 
-            </a>
-
-        </div>
-
-        <form method="POST" action="/edit_bug/{{ bug[0] }}">
-
-            <!-- Bug Title -->
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Bug Title
-                </label>
-
-                <input
+                    <input
                     type="text"
                     name="title"
                     class="form-control"
-                    value="{{ bug[1] }}"
-                    required
-                >
+                    value="{{ bug['title'] }}"
+                    required>
+                </div>
 
-            </div>
+                <div class="col-12">
+                    <label class="form-label">
+                        Description
+                    </label>
 
-            <!-- Description -->
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Description
-                </label>
-
-                <textarea
+                    <textarea
                     name="description"
                     class="form-control"
                     rows="4"
-                    required
-                >{{ bug[2] }}</textarea>
+                    required>{{ bug['description'] }}</textarea>
+                </div>
 
-            </div>
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Priority
+                    </label>
 
-            <div class="row">
+                    <select name="priority" class="form-select" required>
+                        {% for priority in priorities %}
+                            <option
+                            value="{{ priority }}"
+                            {% if bug['priority'] == priority %}selected{% endif %}>
+                                {{ priority }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-                <!-- Severity -->
-                <div class="col-md-6 mb-3">
-
+                <div class="col-md-3">
                     <label class="form-label">
                         Severity
                     </label>
 
-                    <select
-                        name="severity"
-                        class="form-select"
-                    >
-
-                        {% for severity in ['Low', 'Medium', 'High'] %}
-
+                    <select name="severity" class="form-select" required>
+                        {% for severity in severities %}
                             <option
                             value="{{ severity }}"
-                            {% if bug[3] == severity %}selected{% endif %}>
-
+                            {% if bug['severity'] == severity %}selected{% endif %}>
                                 {{ severity }}
-
                             </option>
-
                         {% endfor %}
-
                     </select>
-
                 </div>
 
-                <!-- Status -->
-                <div class="col-md-6 mb-3">
-
+                <div class="col-md-3">
                     <label class="form-label">
                         Status
                     </label>
 
-                    <select
-                        name="status"
-                        class="form-select"
-                    >
-
-                        {% for status in ['Open', 'In Progress', 'Fixed', 'Retesting', 'Closed'] %}
-
+                    <select name="status" class="form-select" required>
+                        {% for status in statuses %}
                             <option
                             value="{{ status }}"
-                            {% if bug[4] == status %}selected{% endif %}>
-
+                            {% if bug['status'] == status %}selected{% endif %}>
                                 {{ status }}
-
                             </option>
-
                         {% endfor %}
-
                     </select>
-
                 </div>
 
-            </div>
-
-            <div class="row">
-
-                <!-- Assign To -->
-                <div class="col-md-6 mb-4">
-
+                <div class="col-md-3">
                     <label class="form-label">
-                        Assign To
+                        Assigned User
                     </label>
 
-                    <select
-                        name="assigned_to"
-                        class="form-select"
-                    >
-
+                    <select name="assigned_to" class="form-select">
                         {% for user in users %}
-
                             <option
-                            value="{{ user[0] }}"
-                            {% if bug[5] == user[0] %}selected{% endif %}>
-
-                                {{ user[1] }}
-
+                            value="{{ user['id'] }}"
+                            {% if bug['assigned_to'] == user['id'] %}selected{% endif %}>
+                                {{ user['name'] }}
                             </option>
-
                         {% endfor %}
-
                     </select>
-
                 </div>
 
-                <!-- Sprint -->
-                <div class="col-md-6 mb-4">
-
+                <div class="col-md-4">
                     <label class="form-label">
                         Sprint
                     </label>
 
-                    <select
-                        name="sprint_id"
-                        class="form-select"
-                    >
-
+                    <select name="sprint_id" class="form-select">
                         {% for sprint in sprints %}
-
                             <option
-                            value="{{ sprint[0] }}"
-                            {% if bug[6] == sprint[0] %}selected{% endif %}>
-
-                                {{ sprint[1] }}
-
+                            value="{{ sprint['id'] }}"
+                            {% if bug['sprint_id'] == sprint['id'] %}selected{% endif %}>
+                                {{ sprint['sprint_name'] }}
                             </option>
-
                         {% endfor %}
-
                     </select>
-
                 </div>
-
             </div>
 
-            <div class="d-flex gap-2">
-
-                <button
-                    type="submit"
-                    class="btn btn-danger">
-
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-danger">
                     Save Changes
-
                 </button>
 
-                <a
-                href="/bugs"
-                class="btn btn-outline-secondary">
-
+                <a href="{{ url_for('view_bugs') }}" class="btn btn-outline-secondary">
                     Cancel
-
                 </a>
-
             </div>
-
         </form>
-
     </div>
-
 </div>
 
 {% endblock %}

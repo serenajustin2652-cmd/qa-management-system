@@ -1,240 +1,203 @@
 {% extends 'base.html' %}
 
+{% block title %}QAlytics | View Bugs{% endblock %}
+
 {% block content %}
 
-<div class="container mt-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
+            Bug Management
+        </h2>
 
-    <h2 class="mb-4 text-danger">
-        Bug Dashboard
-    </h2>
-    <form
-method="GET"
-action="/bugs"
-class="mb-3">
+        <p class="text-secondary mb-0">
+            Search, filter, edit, and manage QA defects by project.
+        </p>
+    </div>
+</div>
 
-    <div class="row">
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('view_bugs') }}">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Search by title
+                    </label>
 
-        <div class="col-md-6">
+                    <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search bug title"
+                    value="{{ search }}">
+                </div>
 
-            <input
-            type="text"
-            name="search"
-            class="form-control"
-            placeholder="Search bug title">
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Severity Filter
+                    </label>
 
-        </div>
+                    <select name="severity" class="form-select">
+                        <option value="">
+                            All Severities
+                        </option>
 
-        <div class="col-md-2">
+                        {% for severity in severities %}
+                            <option
+                            value="{{ severity }}"
+                            {% if selected_severity == severity %}selected{% endif %}>
+                                {{ severity }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-            <button class="btn btn-dark">
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-dark">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 
-                Search
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('report_bug') }}" class="btn btn-danger">
+        Report New Bug
+    </a>
 
-            </button>
+    <a href="{{ url_for('download_bug_report') }}" class="btn btn-outline-dark">
+        Export PDF
+    </a>
+</div>
 
-        </div>
-
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        View Bugs
     </div>
 
-</form>
-    <form method="GET" action="/bugs" class="mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Project</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Assigned User</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-    <div class="row">
+                <tbody>
+                    {% for bug in bugs %}
+                        <tr>
+                            <td>
+                                {{ bug['id'] }}
+                            </td>
+                            <td class="fw-semibold">
+                                {{ bug['project_name'] }}
+                            </td>
+                            <td>
+                                {{ bug['title'] }}
+                            </td>
+                            <td class="table-description">
+                                {{ bug['description'] }}
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ bug['priority'] }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if bug['severity'] == 'Critical' %}
+                                    <span class="badge bg-dark">
+                                        Critical
+                                    </span>
+                                {% elif bug['severity'] == 'High' %}
+                                    <span class="badge bg-danger">
+                                        High
+                                    </span>
+                                {% elif bug['severity'] == 'Medium' %}
+                                    <span class="badge bg-warning text-dark">
+                                        Medium
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        Low
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if bug['status'] == 'Open' %}
+                                    <span class="badge bg-danger">
+                                        Open
+                                    </span>
+                                {% elif bug['status'] == 'Assigned' %}
+                                    <span class="badge bg-secondary">
+                                        Assigned
+                                    </span>
+                                {% elif bug['status'] == 'In Progress' %}
+                                    <span class="badge bg-warning text-dark">
+                                        In Progress
+                                    </span>
+                                {% elif bug['status'] == 'Fixed' %}
+                                    <span class="badge bg-info text-dark">
+                                        Fixed
+                                    </span>
+                                {% elif bug['status'] == 'Retesting' %}
+                                    <span class="badge bg-primary">
+                                        Retesting
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        Closed
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ bug['assigned_user'] }}
+                            </td>
+                            <td>
+                                {{ bug['created_date'] }}
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a
+                                    href="{{ url_for('edit_bug', bug_id=bug['id']) }}"
+                                    class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
 
-        <div class="col-md-4">
-
-            <select
-            name="severity"
-            class="form-select">
-
-                <option value="">
-                    Filter By Severity
-                </option>
-
-                <option value="Low">
-                    Low
-                </option>
-
-                <option value="Medium">
-                    Medium
-                </option>
-
-                <option value="High">
-                    High
-                </option>
-
-            </select>
-
+                                    <form
+                                    method="POST"
+                                    action="{{ url_for('delete_bug', bug_id=bug['id']) }}"
+                                    onsubmit="return confirm('Delete this bug?');">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="10" class="text-center text-secondary py-4">
+                                No bugs found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-
-        <div class="col-md-2">
-
-            <button class="btn btn-primary">
-                Apply Filter
-            </button>
-
-        </div>
-
     </div>
-
-</form>
-
-    <table class="table table-bordered table-striped shadow">
-
-        <thead class="table-dark">
-
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Severity</th>
-                <th>Status</th>
-                <th>Assigned To</th>
-                <th>Sprint</th>
-                <th>Actions</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-        {% for bug in bugs %}
-
-            <tr>
-
-                <!-- ID -->
-                <td>{{ bug[0] }}</td>
-
-                <!-- Title -->
-                <td>{{ bug[1] }}</td>
-
-                <!-- Description -->
-                <td>{{ bug[2] }}</td>
-
-                <!-- Severity -->
-                <td>
-
-                    {% if bug[3] == 'High' %}
-
-                        <span class="badge bg-danger">
-                            High
-                        </span>
-
-                    {% elif bug[3] == 'Medium' %}
-
-                        <span class="badge bg-warning text-dark">
-                            Medium
-                        </span>
-
-                    {% else %}
-
-                        <span class="badge bg-success">
-                            Low
-                        </span>
-
-                    {% endif %}
-
-                </td>
-
-                <!-- Status -->
-                <td>
-
-                    {% if bug[4] == 'Open' %}
-
-                        <span class="badge bg-danger">
-                            Open
-                        </span>
-
-                    {% elif bug[4] == 'In Progress' %}
-
-                        <span class="badge bg-warning text-dark">
-                            In Progress
-                        </span>
-
-                    {% elif bug[4] == 'Fixed' %}
-
-                        <span class="badge bg-info text-dark">
-                            Fixed
-                        </span>
-
-                    {% elif bug[4] == 'Retesting' %}
-
-                        <span class="badge bg-primary">
-                            Retesting
-                        </span>
-
-                    {% else %}
-
-                        <span class="badge bg-success">
-                            Closed
-                        </span>
-
-                    {% endif %}
-
-                </td>
-
-                <!-- Assigned User -->
-                <td>{{ bug[5] }}</td>
-
-                <!-- Sprint -->
-                <td>
-
-                    <span class="badge bg-primary">
-                        {{ bug[6] }}
-                    </span>
-
-                </td>
-                <td>
-
-                    <div class="d-flex gap-2 flex-wrap">
-
-                        <a
-                        href="/edit_bug/{{ bug[0] }}"
-                        class="btn btn-warning btn-sm">
-
-                            Edit
-
-                        </a>
-
-                        {% if bug[4] != 'Closed' %}
-
-                            <a
-                            href="/close_bug/{{ bug[0] }}"
-                            class="btn btn-success btn-sm">
-
-                                Close
-
-                            </a>
-
-                        {% endif %}
-
-                        <form
-                        method="POST"
-                        action="/delete_bug/{{ bug[0] }}"
-                        onsubmit="return confirm('Delete this bug?');">
-
-                            <button
-                            type="submit"
-                            class="btn btn-danger btn-sm">
-
-                                Delete
-
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-        {% endfor %}
-
-        </tbody>
-
-    </table>
-
 </div>
 
 {% endblock %}

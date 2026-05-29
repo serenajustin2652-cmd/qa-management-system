@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}QAlytics | Database Overview{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="mb-1">
+        Database Overview
+    </h2>
+
+    <p class="text-secondary mb-0">
+        Database counts and relationship structure for QAlytics testing demonstrations.
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    {% for label, total in counts.items() %}
+        <div class="col-md-6 col-xl">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">
+                        {{ label }}
+                    </h6>
+
+                    <h2 class="mb-0">
+                        {{ total }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Relationship Overview
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <h5>
+                        Users -> Bugs
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        A user can be assigned to many bug records.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <h5>
+                        Projects -> Bugs
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        Every bug belongs to a project through project_id.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <h5>
+                        Projects -> Test Cases
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        Test cases are linked to projects for workflow coverage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

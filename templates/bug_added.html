@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}QAlytics | Bug Added{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5 text-center">
+                <div class="badge bg-success mb-3">
+                    Success
+                </div>
+
+                <h2 class="mb-3">
+                    Bug Added Successfully
+                </h2>
+
+                <p class="text-secondary mb-4">
+                    The bug has been saved and is ready for tracking in QAlytics.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ url_for('report_bug') }}" class="btn btn-danger">
+                        Add Another Bug
+                    </a>
+
+                    <a href="{{ url_for('view_bugs') }}" class="btn btn-outline-dark">
+                        View Bugs
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

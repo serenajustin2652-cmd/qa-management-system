@@ -1,131 +1,137 @@
 {% extends 'base.html' %}
 
+{% block title %}QAlytics | Report Bug{% endblock %}
+
 {% block content %}
 
-<div class="container mt-4">
-
-    <div class="card shadow p-4">
-
-        <h2 class="mb-4 text-danger">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
             Report a Bug
         </h2>
 
-        <form method="POST" action="/add_bug">
+        <p class="text-secondary mb-0">
+            Capture project, priority, severity, assignment, and sprint details.
+        </p>
+    </div>
 
-            <!-- Bug Title -->
-            <div class="mb-3">
+    <a href="{{ url_for('view_bugs') }}" class="btn btn-outline-secondary">
+        View Bugs
+    </a>
+</div>
 
-                <label class="form-label">
-                    Bug Title
-                </label>
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('add_bug') }}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Project
+                    </label>
 
-                <input
+                    <select name="project_id" class="form-select" required>
+                        {% for project in projects %}
+                            <option value="{{ project['id'] }}">
+                                {{ project['project_name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Bug Title
+                    </label>
+
+                    <input
                     type="text"
                     name="title"
                     class="form-control"
                     placeholder="Enter bug title"
-                    required
-                >
+                    required>
+                </div>
 
-            </div>
+                <div class="col-12">
+                    <label class="form-label">
+                        Description
+                    </label>
 
-            <!-- Description -->
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Description
-                </label>
-
-                <textarea
+                    <textarea
                     name="description"
                     class="form-control"
                     rows="4"
                     placeholder="Describe the issue"
-                    required
-                ></textarea>
+                    required></textarea>
+                </div>
 
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Priority
+                    </label>
+
+                    <select name="priority" class="form-select" required>
+                        {% for priority in priorities %}
+                            <option value="{{ priority }}">
+                                {{ priority }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Severity
+                    </label>
+
+                    <select name="severity" class="form-select" required>
+                        {% for severity in severities %}
+                            <option value="{{ severity }}">
+                                {{ severity }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Assign To
+                    </label>
+
+                    <select name="assigned_to" class="form-select">
+                        {% for user in users %}
+                            <option value="{{ user['id'] }}">
+                                {{ user['name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Sprint
+                    </label>
+
+                    <select name="sprint_id" class="form-select">
+                        {% for sprint in sprints %}
+                            <option value="{{ sprint['id'] }}">
+                                {{ sprint['sprint_name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
             </div>
 
-            <!-- Severity -->
-            <div class="mb-3">
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-danger">
+                    Submit Bug
+                </button>
 
-                <label class="form-label">
-                    Severity
-                </label>
-
-                <select
-                    name="severity"
-                    class="form-select"
-                >
-
-                    <option value="Low">Low</option>
-                    <option value="Medium">Medium</option>
-                    <option value="High">High</option>
-
-                </select>
-
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-dark">
+                    Dashboard
+                </a>
             </div>
-
-            <!-- Assign To -->
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Assign To
-                </label>
-
-                <select
-                    name="assigned_to"
-                    class="form-select"
-                >
-
-                    <option value="1">
-                        Serena
-                    </option>
-
-                    <option value="2">
-                        Arun
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- Sprint -->
-            <div class="mb-4">
-
-                <label class="form-label">
-                    Sprint
-                </label>
-
-                <select
-                    name="sprint_id"
-                    class="form-select"
-                >
-
-                    <option value="1">
-                        Sprint 1
-                    </option>
-
-                    <option value="2">
-                        Sprint 2
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- Submit Button -->
-            <button
-                type="submit"
-                class="btn btn-danger w-100"
-            >
-                Submit Bug
-            </button>
-
         </form>
-
     </div>
-
 </div>
 
 {% endblock %}

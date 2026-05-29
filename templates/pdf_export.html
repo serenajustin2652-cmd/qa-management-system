@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}QAlytics | PDF Export{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5 text-center">
+                <h2 class="mb-3">
+                    PDF Export Coming Soon
+                </h2>
+
+                <p class="text-secondary mb-4">
+                    This route is ready for a future bug report PDF generator.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ url_for('view_bugs') }}" class="btn btn-danger">
+                        View Bugs
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

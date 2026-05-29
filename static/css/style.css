@@ -1,0 +1,29 @@
+body {
+    color: #212529;
+}
+
+.navbar-brand {
+    letter-spacing: 0;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.table-description {
+    max-width: 280px;
+    white-space: normal;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}

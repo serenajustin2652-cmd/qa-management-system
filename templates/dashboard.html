@@ -1,21 +1,25 @@
 {% extends 'base.html' %}
 
+{% block title %}QAlytics | Dashboard{% endblock %}
+
 {% block content %}
 
-<h2 class="mb-4">
-    QA Dashboard
-</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
+            QAlytics Dashboard
+        </h2>
 
-<!-- Analytics Cards -->
-<div class="row">
+        <p class="text-secondary mb-0">
+            Analytics summary for bugs, test cases, automation, and sprint status.
+        </p>
+    </div>
+</div>
 
-    <!-- Total Bugs -->
-    <div class="col-md-3">
-
-        <div class="card text-white bg-danger mb-4 shadow">
-
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card text-white bg-danger h-100 shadow-sm">
             <div class="card-body">
-
                 <h5 class="card-title">
                     Total Bugs
                 </h5>
@@ -24,19 +28,16 @@
                     {{ total_bugs }}
                 </h2>
 
+                <a href="{{ url_for('view_bugs') }}" class="btn btn-light btn-sm mt-2">
+                    View Bugs
+                </a>
             </div>
-
         </div>
-
     </div>
 
-    <!-- Failed Tests -->
-    <div class="col-md-3">
-
-        <div class="card text-white bg-warning mb-4 shadow">
-
+    <div class="col-md-6 col-xl-3">
+        <div class="card text-white bg-warning h-100 shadow-sm">
             <div class="card-body">
-
                 <h5 class="card-title">
                     Failed Tests
                 </h5>
@@ -44,20 +45,13 @@
                 <h2>
                     {{ failed_tests }}
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Pass Rate -->
-    <div class="col-md-3">
-
-        <div class="card text-white bg-success mb-4 shadow">
-
+    <div class="col-md-6 col-xl-3">
+        <div class="card text-white bg-success h-100 shadow-sm">
             <div class="card-body">
-
                 <h5 class="card-title">
                     Pass Rate
                 </h5>
@@ -65,151 +59,201 @@
                 <h2>
                     {{ pass_rate }}%
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Active Sprint -->
-    <div class="col-md-3">
-
-        <div class="card text-white bg-primary mb-4 shadow">
-
+    <div class="col-md-6 col-xl-3">
+        <div class="card text-white bg-primary h-100 shadow-sm">
             <div class="card-body">
-
                 <h5 class="card-title">
                     Active Sprint
                 </h5>
 
                 <h4>
-                    Sprint 1
+                    {{ active_sprint }}
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="mb-4">
+                    Bug Severity Analytics
                 </h4>
 
+                <div class="chart-container">
+                    <canvas id="bugPieChart"></canvas>
+                </div>
             </div>
-
         </div>
-
     </div>
 
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="mb-4">
+                    Bug Count by Severity
+                </h4>
+
+                <div class="chart-container">
+                    <canvas id="bugBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<!-- Bug Severity Chart -->
-<div class="card shadow p-4 mb-4">
 
-    <h4 class="mb-4">
-        Bug Severity Analytics
-    </h4>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    Recent Bug
+                </h4>
 
-    <canvas id="bugChart"></canvas>
+                {% if recent_bug %}
+                    <p class="mb-2">
+                        <strong>Title:</strong>
+                        {{ recent_bug['title'] }}
+                    </p>
 
-</div>
-
-
-<!-- Recent Bug -->
-<div class="card shadow mb-4">
-
-    <div class="card-body">
-
-        <h4 class="mb-3">
-            Recent Bug
-        </h4>
-
-        {% if recent_bug %}
-
-            <p>
-                <strong>Title:</strong>
-                {{ recent_bug[0] }}
-            </p>
-
-            <p>
-                <strong>Severity:</strong>
-                {{ recent_bug[1] }}
-            </p>
-
-        {% else %}
-
-            <p>No bugs found.</p>
-
-        {% endif %}
-
+                    <p class="mb-0">
+                        <strong>Severity:</strong>
+                        {{ recent_bug['severity'] }}
+                    </p>
+                {% else %}
+                    <p class="text-secondary mb-0">
+                        No bugs found.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
     </div>
 
-</div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    Latest Automation Result
+                </h4>
 
-<!-- Automation Result -->
-<div class="card shadow">
+                {% if automation_result %}
+                    <p class="mb-2">
+                        <strong>Test:</strong>
+                        {{ automation_result['test_name'] }}
+                    </p>
 
-    <div class="card-body">
-
-        <h4 class="mb-3">
-            Latest Automation Result
-        </h4>
-
-        {% if automation_result %}
-
-            <p>
-                <strong>Test:</strong>
-                {{ automation_result[0] }}
-            </p>
-
-            <p>
-                <strong>Result:</strong>
-                {{ automation_result[1] }}
-            </p>
-
-        {% else %}
-
-            <p>No automation results.</p>
-
-        {% endif %}
-
+                    <p class="mb-0">
+                        <strong>Result:</strong>
+                        {{ automation_result['result'] }}
+                    </p>
+                {% else %}
+                    <p class="text-secondary mb-0">
+                        No automation results.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
     </div>
 
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    Recent Activity
+                </h4>
+
+                {% if recent_activity %}
+                    <div class="list-group list-group-flush">
+                        {% for activity in recent_activity %}
+                            <div class="list-group-item px-0">
+                                <div class="fw-semibold">
+                                    {{ activity['action'] }}
+                                </div>
+
+                                <div class="text-secondary small">
+                                    {{ activity['item'] }} | {{ activity['created_date'] }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-secondary mb-0">
+                        No recent activity.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 </div>
+
+{% endblock %}
+
+{% block scripts %}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
+const severityLabels = ['Critical', 'High', 'Medium', 'Low'];
+const severityData = [
+    {{ critical_bugs }},
+    {{ high_bugs }},
+    {{ medium_bugs }},
+    {{ low_bugs }}
+];
+const severityColors = [
+    '#212529',
+    '#dc3545',
+    '#ffc107',
+    '#198754'
+];
 
-const ctx = document.getElementById('bugChart');
-
-new Chart(ctx, {
-
+new Chart(document.getElementById('bugPieChart'), {
     type: 'pie',
-
     data: {
-
-        labels: [
-            'High',
-            'Medium',
-            'Low'
-        ],
-
+        labels: severityLabels,
         datasets: [{
-
             label: 'Bug Severity',
-
-            data: [
-                {{ high_bugs }},
-                {{ medium_bugs }},
-                {{ low_bugs }}
-            ],
-
-            backgroundColor: [
-                '#dc3545',
-                '#ffc107',
-                '#198754'
-            ],
-
+            data: severityData,
+            backgroundColor: severityColors,
             borderWidth: 1
-
         }]
-
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
     }
-
 });
 
+new Chart(document.getElementById('bugBarChart'), {
+    type: 'bar',
+    data: {
+        labels: severityLabels,
+        datasets: [{
+            label: 'Bug Count',
+            data: severityData,
+            backgroundColor: severityColors,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
 </script>
 
 {% endblock %}

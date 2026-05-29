@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}QAlytics | Home{% endblock %}
+
+{% block content %}
+
+<section class="py-4 py-lg-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <p class="text-danger fw-semibold mb-2">
+                QA Management & Analytics Platform
+            </p>
+
+            <h1 class="display-5 fw-bold mb-3">
+                QAlytics
+            </h1>
+
+            <p class="lead text-secondary mb-4">
+                QAlytics is a QA Management and Analytics Platform used to manage
+                projects, bugs, test cases, automation results, sprint tracking,
+                and testing workflows while providing visual dashboard analytics.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-danger">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('projects') }}" class="btn btn-outline-dark">
+                    Projects
+                </a>
+
+                <a href="{{ url_for('report_bug') }}" class="btn btn-outline-danger">
+                    Report Bug
+                </a>
+
+                <a href="{{ url_for('view_bugs') }}" class="btn btn-outline-secondary">
+                    View Bugs
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Platform Focus
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        Track QA work from project setup through bug lifecycle,
+                        execution status, automation evidence, and analytics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-4">
+    <div class="row g-3">
+        {% for feature in [
+            ('Project Management', 'Create and review QA project records.'),
+            ('Bug Tracking', 'Capture, prioritize, edit, and manage defects.'),
+            ('Test Case Management', 'Document scenarios, outcomes, and status.'),
+            ('Automation Results', 'Store Selenium automation execution results.'),
+            ('Dashboard Analytics', 'Review charts, counts, and recent activity.'),
+            ('Database Overview', 'Demonstrate tables, counts, and relationships.')
+        ] %}
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ feature[0] }}
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            {{ feature[1] }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

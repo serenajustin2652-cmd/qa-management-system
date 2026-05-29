@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}QAlytics | Create Project{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">
+            Create Project
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Add a project that bugs and test cases can be linked to.
+        </p>
+    </div>
+
+    <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary">
+        View Projects
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('create_project') }}">
+            <div class="mb-3">
+                <label class="form-label">
+                    Project Name
+                </label>
+
+                <input
+                type="text"
+                name="project_name"
+                class="form-control"
+                placeholder="Enter project name"
+                required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                name="description"
+                class="form-control"
+                rows="4"
+                placeholder="Describe the project scope"
+                required></textarea>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-danger">
+                    Add Project
+                </button>
+
+                <a href="{{ url_for('projects') }}" class="btn btn-outline-dark">
+                    View Projects
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

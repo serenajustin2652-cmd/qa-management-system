@@ -1,5 +1,6 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+import os
 import sqlite3
 import time
 
@@ -18,8 +19,17 @@ else:
     result = "Failed"
 
 # Save result to database
-conn = sqlite3.connect('database.db')
+os.makedirs('database', exist_ok=True)
+conn = sqlite3.connect('database/database.db')
 cursor = conn.cursor()
+
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS automation_results (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        test_name TEXT NOT NULL,
+        result TEXT NOT NULL
+    )
+''')
 
 cursor.execute('''
     INSERT INTO automation_results (test_name, result)
